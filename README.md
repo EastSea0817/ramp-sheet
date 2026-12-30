@@ -2,7 +2,8 @@
 
 Measure a step with a folded sheet of paper and a phone photo. Get a wheelchair ramp plan with a cut list that wastes little lumber.
 
-**Live app:** https://eastsea0817.github.io/ramp-sheet/
+**Live app:** https://eastsea0817.github.io/ramp-sheet/  
+**Demo video:** https://youtu.be/zp2CO6JrjCo
 
 Made for the Code for Humanity hackathon.
 
