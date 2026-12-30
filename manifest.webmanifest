@@ -1,0 +1,1 @@
+{"name":"RampSheet","short_name":"RampSheet","description":"Measure a step with a sheet of paper and get a wheelchair ramp plan.","start_url":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffd21f","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}

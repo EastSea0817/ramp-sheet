@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RampSheet: measure a step with paper, get a wheelchair ramp plan</title>
+<meta name="description" content="Measure a step with a folded sheet of paper and a phone photo. Get a wheelchair ramp plan with a low-waste cut list. Free, private, works offline.">
+<meta name="theme-color" content="#ffd21f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <strong class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 30 27 30 11Z"/></svg><span data-t="title"></span></strong>
+  <div class="prefs">
+    <label><span data-t="lang"></span> <select id="lang"></select></label>
+    <label><span data-t="units"></span> <select id="units"><option value="imperial" data-t="imperial"></option><option value="metric" data-t="metric"></option></select></label>
+  </div>
+</header>
+<main>
+  <div class="intro"><h1 data-t="tagline"></h1><p data-t="privacy"></p></div>
+
+  <section id="measure" aria-labelledby="h1">
+    <h2 id="h1" data-t="s1"></h2>
+    <div class="two">
+      <div>
+        <fieldset class="seg"><legend data-t="what"></legend>
+          <label><input type="radio" name="mode" value="step" checked><span data-t="stepHeight"></span></label>
+          <label><input type="radio" name="mode" value="door"><span data-t="doorway"></span></label>
+        </fieldset>
+        <label class="field"><span data-t="ref"></span>
+          <select id="ref"><option value="letterHalf" data-t="letterHalf"></option><option value="a4Half" data-t="a4Half"></option><option value="letter" data-t="letter"></option><option value="a4" data-t="a4"></option><option value="card" data-t="card"></option></select></label>
+        <p id="how"></p>
+        <div class="row">
+          <label class="btn primary filebtn"><input id="file" type="file" accept="image/*"><span data-t="photo"></span></label>
+          <button class="btn" id="sample" type="button" data-t="sample"></button>
+        </div>
+        <form id="typed" class="typed" novalidate>
+          <label class="field"><span data-t="typed"></span>
+            <span class="row"><input id="typedValue" inputmode="decimal" autocomplete="off" aria-describedby="typedErr"><span id="typedUnit"></span><button class="btn" data-t="addTyped"></button></span></label>
+          <p id="typedErr" class="err" role="alert"></p>
+        </form>
+        <h3 data-t="steps"></h3>
+        <ol id="steps"></ol>
+        <p id="stepsNote"></p>
+      </div>
+      <div id="work" hidden>
+        <p id="prompt" class="prompt" role="status"></p>
+        <div id="stage"><img id="img" alt=""><svg id="lines" aria-hidden="true"></svg><div id="points"></div><canvas id="loupe" width="150" height="150" aria-hidden="true"></canvas></div>
+        <div class="tools">
+          <div class="pad" role="group" id="pad">
+            <button type="button" data-dx="0" data-dy="-1" data-l="up">↑</button><button type="button" data-dx="-1" data-dy="0" data-l="left">←</button><button type="button" data-dx="1" data-dy="0" data-l="right">→</button><button type="button" data-dx="0" data-dy="1" data-l="down">↓</button>
+          </div>
+          <div class="row">
+            <button class="btn" type="button" id="auto" data-t="placeForMe"></button>
+            <button class="btn" type="button" id="undo" data-t="undo"></button>
+            <button class="btn" type="button" id="restart" data-t="restart"></button>
+          </div>
+        </div>
+        <div id="readout" class="readout" role="status"></div>
+        <button class="btn primary" type="button" id="add" data-t="add" hidden></button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h2">
+    <h2 id="h2" data-t="s2"></h2>
+    <fieldset class="seg"><legend data-t="porchQ"></legend>
+      <label><input type="radio" name="porch" value="yes"><span data-t="yes"></span></label>
+      <label><input type="radio" name="porch" value="no"><span data-t="no"></span></label>
+    </fieldset>
+    <div class="row wide">
+      <label class="field"><span data-t="out"></span><span class="row"><input id="out" inputmode="decimal" autocomplete="off"><span class="lu"></span></span></label>
+      <label class="field"><span data-t="side"></span><span class="row"><input id="side" inputmode="decimal" autocomplete="off"><span class="lu"></span></span></label>
+    </div>
+    <p data-t="optional"></p>
+  </section>
+
+  <section id="plan" aria-labelledby="h3">
+    <h2 id="h3" data-t="s3"></h2>
+    <div id="result" aria-live="polite"></div>
+  </section>
+</main>
+<footer><p data-t="sources"></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

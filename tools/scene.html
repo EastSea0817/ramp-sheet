@@ -1,0 +1,45 @@
+<!doctype html><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';
+const W=1200,H=1500;
+const r=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+function tex(base,amp,rx,ry,extra){const k=document.createElement('canvas');k.width=k.height=1024;const g=k.getContext('2d');g.fillStyle=base;g.fillRect(0,0,1024,1024);
+ for(let i=0;i<220;i++){const x=R()*1024,y=R()*1024,q=40+R()*160;const gr=g.createRadialGradient(x,y,0,x,y,q);const d=R()<.5?'0,0,0':'255,255,255';gr.addColorStop(0,`rgba(${d},${.05*amp})`);gr.addColorStop(1,`rgba(${d},0)`);g.fillStyle=gr;g.fillRect(x-q,y-q,2*q,2*q)}
+ const im=g.getImageData(0,0,1024,1024);for(let i=0;i<im.data.length;i+=4){const n=(R()-.5)*34*amp;im.data[i]+=n;im.data[i+1]+=n;im.data[i+2]+=n}g.putImageData(im,0,0);extra&&extra(g);
+ const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=16;return t}
+const sc=new T.Scene();sc.background=new T.Color('#c9d3da');
+const box=(w,h,d,x,y,z,m)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;sc.add(b);return b};
+const conc=new T.MeshStandardMaterial({map:tex('#a5a19a',1,1,1),roughness:.95});
+const conc2=new T.MeshStandardMaterial({map:tex('#96928b',1.1,1,.3),roughness:.95});
+const ground=new T.MeshStandardMaterial({map:tex('#7d7a75',1.3,4,4,g=>{g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=5;g.strokeRect(0,0,1024,1024)}),roughness:1});
+const g=new T.Mesh(new T.PlaneGeometry(400,400),ground);g.rotation.x=-Math.PI/2;g.receiveShadow=true;sc.add(g);
+const S1=7.0,S2=6.5;
+box(62,S1,60,0,S1/2,-30,[conc2,conc2,conc,conc,conc2,conc2]);           // riser 1 face z=0
+box(62,S2,49,0,S1+S2/2,-35.5,[conc2,conc2,conc,conc,conc2,conc2]);      // riser 2 face z=-11
+const top=S1+S2;
+const siding=new T.MeshStandardMaterial({map:tex('#b9c4bd',.5,3,3,g=>{for(let y=0;y<1024;y+=128){g.fillStyle='rgba(0,0,0,.28)';g.fillRect(0,y,1024,6);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,y+6,1024,5)}}),roughness:.9});
+box(260,130,4,0,65,-62,siding);
+const trim=new T.MeshStandardMaterial({color:'#ece9e2',roughness:.7});const door=new T.MeshStandardMaterial({color:'#2f5566',roughness:.55});
+box(44,88,3,0,top+44,-60.6,trim);box(36,82,3,0,top+41,-59.6,door);
+for(const [x,y,w,h] of [[-8,20,13,28],[8,20,13,28],[-8,58,13,34],[8,58,13,34]])box(w,h,1,x,top+y,-57.9,new T.MeshStandardMaterial({color:'#294c5c',roughness:.6}));
+const kn=new T.Mesh(new T.SphereGeometry(1.4,24,24),new T.MeshStandardMaterial({color:'#b08d4a',metalness:.8,roughness:.3}));kn.position.set(14.5,top+38,-56);sc.add(kn);
+const mat=box(30,.5,18,0,top+.25,-44,new T.MeshStandardMaterial({map:tex('#5b4a3a',2,2,1),roughness:1}));
+// potted plant
+const pot=new T.Mesh(new T.CylinderGeometry(5,3.8,9,32),new T.MeshStandardMaterial({color:'#a9583a',roughness:.9}));pot.position.set(-25,top+4.5,-48);pot.castShadow=true;sc.add(pot);
+for(let i=0;i<70;i++){const l=new T.Mesh(new T.SphereGeometry(1.6+R(),8,6),new T.MeshStandardMaterial({color:new T.Color().setHSL(.29+R()*.05,.35,.2+R()*.14),roughness:.9}));l.scale.set(1,.35,.7);const a=R()*6.28,q=R()*5;l.position.set(-25+Math.cos(a)*q,top+9+R()*10,-48+Math.sin(a)*q);l.rotation.set(R()*3,R()*3,R()*3);l.castShadow=true;sc.add(l)}
+sc.add(new T.HemisphereLight('#dfeaf5','#8a8378',1.5));
+const sun=new T.DirectionalLight('#fff1da',2.6);sun.position.set(-60,110,95);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,far:400});sun.shadow.bias=-.0005;sc.add(sun);
+const pm=new T.MeshStandardMaterial({map:tex('#f7f7f4',.12,1,1),roughness:.8});
+const paper=box(8.5,5.5,.05,0,0,0,pm);
+const px=new T.PerspectiveCamera(48,W/H,1,2000);
+window.shot=(o)=>{const base=o.step===2?S1:0,z=o.step===2?-11:0,h=o.step===2?S2:S1;
+ paper.position.set(o.px,base+2.75,z+.03);px.fov=o.fov||48;px.updateProjectionMatrix();px.position.set(...o.cam);px.up.set(o.roll||0,1,0);px.lookAt(...o.look);px.updateMatrixWorld();r.render(sc,px);
+ const P=(x,y)=>{const v=new T.Vector3(x,y,z+.055).project(px);return{x:(v.x+1)/2*W,y:(1-v.y)/2*H}};
+ const l=o.px-4.25,q=o.px+4.25,t=base+5.5,e=o.px+(o.ex??8);
+ const Q=(x,y)=>{const v=new T.Vector3(x,y,z).project(px);return{x:(v.x+1)/2*W,y:(1-v.y)/2*H}};
+ return{height:h,points:[P(l,t),P(q,t),P(q,base),P(l,base),Q(e,base+h),Q(e,base)]}};
+window.ready=1;
+</script>

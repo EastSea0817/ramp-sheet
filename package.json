@@ -1,0 +1,11 @@
+{
+  "name": "ramp-sheet",
+  "version": "1.0.0",
+  "description": "Measure a step with a folded sheet of paper and get a wheelchair ramp plan with a low-waste cut list.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test test/*.test.js"
+  }
+}
