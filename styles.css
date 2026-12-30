@@ -41,7 +41,7 @@ input[inputmode]{width:7rem}
 #steps li{display:flex;gap:1rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:.4rem 0}
 #steps button{font:inherit;background:none;border:0;color:var(--blue);text-decoration:underline;min-height:2.75rem;padding:0 .4rem;cursor:pointer}
 .total{font-weight:700}
-.prompt{font-size:1.25rem;font-weight:700;margin:0 0 .5rem;min-height:1.6em}
+.prompt{font-size:1.25rem;font-weight:700;margin:0 0 .5rem;min-height:3em;display:flex;align-items:end}
 #stage{position:relative;user-select:none;-webkit-user-select:none;line-height:0;background:var(--pale);cursor:crosshair}
 #img{width:100%;height:auto;display:block;-webkit-user-drag:none}
 #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -76,5 +76,5 @@ table{border-collapse:collapse;width:100%;max-width:34rem;font-size:1rem}td{bord
 .note{border-left:5px solid var(--ink);padding:.2rem 0 .2rem 1rem;margin:1.6rem 0}.note h3{margin:0 0 .2rem}
 textarea{width:100%;height:14rem;font:inherit;font-size:1rem;margin-top:1rem;border:2px solid var(--ink);border-radius:4px;padding:.7rem}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:1rem;padding-top:1rem;padding-bottom:2rem}
-@media(max-width:560px){.board{grid-template-columns:1fr;gap:.15rem}body{font-size:1.06rem}}
+@media(max-width:560px){.prompt{min-height:4.5em}.board{grid-template-columns:1fr;gap:.15rem}body{font-size:1.06rem}}
 @media print{.bar .prefs,.intro,#measure,main>section:nth-of-type(2),.noprint,footer{display:none!important}.bar{padding:.3rem 0;background:none}section{border:0;margin:0;padding:0}body{font-size:11pt}figure,.mat,.board,.note{break-inside:avoid}.strip,.strip span,.facts div,svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}.facts{grid-template-columns:repeat(5,1fr)}.facts dd{font-size:14pt}.draw svg{min-width:0;max-height:7cm}.strip{height:1.7rem}}
